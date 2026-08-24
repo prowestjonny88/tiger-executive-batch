@@ -1,8 +1,21 @@
-# ChargerDoc Theme 2 Triage
+# ChargerDoc
 
-**Live Demo:** [https://chargerdocs.vercel.app/](https://chargerdocs.vercel.app/)
+**Evidence-based EV after-sales triage for charger, EV distribution board, and isolator incidents.**
 
-ChargerDoc Theme 2 Triage is an EV charger troubleshooting and support-ticket prototype for the ESUM Theme 2 guide. It accepts charger, EVDB, isolator, and optional EV app screenshot evidence, uses Gemini VLM for perception, deterministic Theme 2 rule mapping, and Neon Postgres for persistence.
+ChargerDoc is an ESUM Theme 2 competition prototype that turns uploaded equipment evidence into bounded troubleshooting guidance, customer support tickets, and staff-facing after-sales workflows. Its actual implementation combines a Next.js interface, FastAPI backend, Gemini-based image interpretation, deterministic organizer rules, and PostgreSQL-backed incident history.
+
+## Problem and Product Workflow
+
+A charger owner may not know whether a visible issue belongs to the charger, EV distribution board (EVDB), or isolator—or what evidence an after-sales team needs. ChargerDoc helps an operator:
+
+1. Upload a charger, EVDB, or isolator photo, with an optional EV-app screenshot where relevant.
+2. Interpret visible evidence with a vision-language model or an explicitly conservative fallback.
+3. Map observations to the competition's deterministic Theme 2 troubleshooting rules.
+4. Request missing proof, present bounded guidance, or route the incident to after-sales support.
+5. Track support tickets, staff updates, simulated messaging, scheduling, and customer feedback.
+
+**Repository-listed deployment:** [chargerdocs.vercel.app](https://chargerdocs.vercel.app/). Availability could not be independently verified during this repository review. If unavailable, use the [final demo runbook](docs/final_demo_runbook.md) and local setup instructions below.
+
 
 The current product is Theme 2 only. Round 1 known-case retrieval, pgvector, KB gates, `issue_family`, and `resolver_tier` are archived under `_archive/round1/` and are not part of the live runtime.
 
@@ -117,7 +130,7 @@ docker start rex-postgres
 Install and run the backend:
 
 ```powershell
-C:\Users\JON\AppData\Local\Programs\Python\Python312\python.exe -m venv backend\.venv
+py -3 -m venv backend\.venv
 cd backend
 .\.venv\Scripts\python.exe -m pip install -e .[dev]
 .\run-backend.ps1
@@ -254,6 +267,20 @@ Tracked dataset artifacts are limited to:
 - `data/round2/pseudo_label_summary.json`
 
 Quarantined cases remain in `manual_review_cases.json` until human-reviewed fields are filled and promoted.
+
+## Evaluation Boundaries and Known Limitations
+
+- The committed evaluation baseline contains 21 cases, as documented in the [evaluation methodology](docs/round2_evaluation_methodology.md).
+- Weak-label sanity checks are pipeline regression checks; they are not valid visual-accuracy measurements.
+- Blind-image evaluation requires a configured Gemini provider. Fallback-only behavior does not establish visual accuracy.
+- EVDB coverage is incomplete, clean isolator-image cases are missing, and charger serial/brand OCR ground truth has not been fully human-verified.
+- Ticket scheduling and WhatsApp-style updates are explicitly simulated product flows, not evidence of a deployed commercial support operation.
+- Raw competition images, uploaded user evidence, pseudo-label outputs, and generated evaluation reports are intentionally excluded from Git.
+- Infrastructure names retained for deployment continuity are not a final repository-renaming or branding decision.
+
+## Attribution and Project Context
+
+ChargerDoc was developed for a team competition. Repository history identifies `prowestjonny88` as the primary implementation contributor while preserving collaborator contributions and the original project context. This README describes the implemented system and bounded evaluation evidence; it does not claim sole team ownership or commercial outcomes.
 
 ## Important Docs
 
